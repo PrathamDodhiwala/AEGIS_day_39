@@ -1,0 +1,23 @@
+{
+  "train": 23637,
+  "test": 2444,
+  "test_fraud": 41,
+  "method": "Training labels mature before Jan 2026; test Jan\u2013Mar 2026, held-out accounts. Retrospective labels; no calibration or threshold tuning.",
+  "results": [
+    {
+      "model": "Logistic regression",
+      "roc_auc": 0.5986825411325274,
+      "average_precision": 0.030016794414221747
+    },
+    {
+      "model": "Random forest",
+      "roc_auc": 0.5380672533317093,
+      "average_precision": 0.018137797541323043
+    },
+    {
+      "model": "Isolation forest",
+      "roc_auc": 0.49280878576576026,
+      "average_precision": 0.01673875347624395
+    }
+  ]
+}

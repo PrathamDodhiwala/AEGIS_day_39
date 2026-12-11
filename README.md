@@ -1,0 +1,2 @@
+# AEGIS — Day 39
+Synthetic educational investigation console. From backend: `python -m pip install -r requirements.txt`, then `python -m uvicorn main:app --port 8000`. Open http://localhost:8000. Reproduce benchmark with `python train.py`. Original financial files in reference. Risk scores and scenario tables are supplied reference results, not live detection. Review notes append to local JSONL. No authentication or production controls. No automatic fraud decisions.

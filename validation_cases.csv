@@ -1,0 +1,51 @@
+test_id,test,inputs,formula,expected,tolerance,actual,status
+1,Debit balance,"1000, debit 300",1000-300,700,0.01,,Pending
+2,Credit balance,"1000, credit 300",1000+300,1300,0.01,,Pending
+3,Hour count,prior events 20 and 70 minutes ago,count within 60 minutes,1,0.01,,Pending
+4,24h count,"prior events 1h, 23h, 25h",count within 24 hours,2,0.01,,Pending
+5,24h value,"eligible amounts 100,200",sum,300,0.01,,Pending
+6,Historical mean,"100,200,300",mean,200,0.01,,Pending
+7,Deviation,"current 350, mean 200",350-200,150,0.01,,Pending
+8,Z-score,"current 350, mean 200, SD 50",(350-200)/50,3,0.01,,Pending
+9,Zero variance,SD 0,undefined,N/M,Exact,,Pending
+10,Cold start,no history,undefined mean,N/M,Exact,,Pending
+11,Missing history,null,preserve null,N/M,Exact,,Pending
+12,Duplicate indicator,same merchant and amount within 24h,review flag,1,0.01,,Pending
+13,Weighted score,all components 0.5,0.5*100,50,0.01,,Pending
+14,Low boundary,score 0,grade,Low,Exact,,Pending
+15,Moderate boundary,score 25,grade,Moderate,Exact,,Pending
+16,High boundary,score 50,grade,High,Exact,,Pending
+17,Critical boundary,score 75,grade,Critical review,Exact,,Pending
+18,Gross loss,institution reimbursement 50000,gross,50000,0.01,,Pending
+19,Recovery,"gross 50000, recovery 20000",recovery,20000,0.01,,Pending
+20,Recovery expenses,"recovery 20000, rate .04",20000*.04,800,0.01,,Pending
+21,Net loss,"50000,20000,1500",50000-20000+1500,31500,0.01,,Pending
+22,Investigation cost,10 cases at 750,10*750,7500,0.01,,Pending
+23,Reimbursement no double count,gross includes reimbursement 50000,gross only,50000,0.01,,Pending
+24,Expected loss,"PD .02, severity .6, exposure 10000",.02*.6*10000,120,0.01,,Pending
+25,Incidence,5 fraud / 1000,5/1000,0.005,0.01,,Pending
+26,Value loss rate,loss 500/100000,500/100000,0.005,0.01,,Pending
+27,Recovery rate,20000/50000,20000/50000,0.4,0.01,,Pending
+28,False positive cost,10 at 750 + 100,10*850,8500,0.01,,Pending
+29,False negative cost,3 at net loss 7000,3*7000,21000,0.01,,Pending
+30,Balanced expected cost,threshold_cost_assumptions.csv Balanced,economics function,3986750.0,0.01,,Pending
+31,Capacity,alerts 1200 capacity 1000,min,1000,0.01,,Pending
+32,Fraud value captured,detected gross 3000 of 5000,3000/5000,0.6,0.01,,Pending
+33,Loss weighted recall,detected net 400 of 1000,400/1000,0.4,0.01,,Pending
+34,Monthly count reconciliation,all months,sum counts,50000,0.01,,Pending
+35,Merchant concentration,3/10,3/10,0.3,0.01,,Pending
+36,Channel concentration,4/10,4/10,0.4,0.01,,Pending
+37,Duplicate invoice,same supplier and invoice reference twice,flag for review,1,0.01,,Pending
+38,Duplicate payment,invoice 100 paid 200,200-100,100,0.01,,Pending
+39,Missing purchase order,blank PO,flag,1,0.01,,Pending
+40,Expense deviation,actual 120 budget 100,120-100,20,0.01,,Pending
+41,Resolution duration,start 09:00 end 12:00,hours,3,0.01,,Pending
+42,Unresolved,open case,no final conclusion,Unresolved,Exact,,Pending
+43,Missing label,not mature,exclude from training,Exclude,Exact,,Pending
+44,Zero transactions,denominator 0,undefined,N/M,Exact,,Pending
+45,Zero fraud,gross 0,recovery rate undefined,N/M,Exact,,Pending
+46,Invalid amount,negative,reject,Reject,Exact,,Pending
+47,Reduced recovery,scenario row 5,economics function,4901750.0,0.01,,Pending
+48,Increased prevalence,scenario row 3,economics function,8478424.657534247,0.01,,Pending
+49,Capacity stress,scenario row 7,economics function,480.0,0.01,,Pending
+50,Combined adverse,scenario row 10,economics function,24775378.787878793,0.01,,Pending

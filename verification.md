@@ -1,0 +1,1 @@
+Balance equation checked for all 50,000 transactions by generator; recovery bounds checked; corporate baseline difference INR 0.02. No application tests executed. Workbook formula checks limited to three dashboard comparisons; full Excel recalculation and visual QA not completed.

@@ -1,0 +1,5 @@
+grade,lower,upper
+Low,0,25
+Moderate,25,50
+High,50,75
+Critical review,75,101

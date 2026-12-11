@@ -1,0 +1,11 @@
+scenario,volume,prevalence,severity,recovery_rate,investigation_cost,capacity,fpr,recall,effectiveness,friction
+Base,50000,0.015,10000,0.3,750,1000,0.01,0.65,0.6,100
+Volume +25%,62500,0.015,10000,0.3,750,1000,0.01,0.65,0.6,100
+Prevalence double,50000,0.03,10000,0.3,750,1000,0.01,0.65,0.6,100
+Severity +50%,50000,0.015,15000,0.3,750,1000,0.01,0.65,0.6,100
+Reduced recovery,50000,0.015,10000,0.1,750,1000,0.01,0.65,0.6,100
+Cost increase,50000,0.015,10000,0.3,1000,1000,0.01,0.65,0.6,100
+Capacity reduction,50000,0.015,10000,0.3,750,500,0.01,0.65,0.6,100
+False positives increase,50000,0.015,10000,0.3,750,1000,0.03,0.65,0.6,100
+Detection decline,50000,0.015,10000,0.3,750,1000,0.01,0.35,0.6,100
+Combined adverse,62500,0.03,15000,0.1,1000,500,0.03,0.35,0.6,100
